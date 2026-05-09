@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pinkosu 🌸</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+height:100vh;
+overflow-x:hidden;
+background:linear-gradient(135deg,#ffe4ef,#fff0f6,#ffd9ea);
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* giriş ekranı */
+
+.start-screen{
+text-align:center;
+padding:20px;
+animation:fadeIn 2s ease;
+}
+
+h1{
+font-size:75px;
+color:#ff5ea8;
+margin-bottom:25px;
+text-shadow:0 0 25px rgba(255,105,180,0.4);
+}
+
+button{
+padding:16px 34px;
+border:none;
+border-radius:40px;
+background:#ff8db8;
+color:white;
+font-size:18px;
+cursor:pointer;
+transition:0.4s;
+box-shadow:0 0 25px rgba(255,105,180,0.2);
+}
+
+button:hover{
+transform:scale(1.05);
+background:#ff6aa7;
+}
+
+/* galeri */
+
+.gallery{
+display:none;
+width:100%;
+min-height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+animation:fadeIn 1.5s ease;
+padding:30px 20px;
+}
+
+.lily{
+width:320px;
+border-radius:30px;
+box-shadow:0 0 30px rgba(0,0,0,0.15);
+animation:softFloat 4s ease-in-out infinite;
+margin-bottom:25px;
+}
+
+/* fotoğraflar */
+
+.photo-grid{
+display:none;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+width:90%;
+max-width:700px;
+margin-top:30px;
+animation:fadeUp 1.5s ease;
+}
+
+.photo-grid img{
+width:100%;
+height:260px;
+object-fit:cover;
+border-radius:25px;
+box-shadow:0 0 25px rgba(0,0,0,0.15);
+transition:0.5s;
+}
+
+.photo-grid img:hover{
+transform:scale(1.03);
+}
+
+.photo-grid img:last-child{
+grid-column:span 2;
+height:320px;
+}
+
+/* yazı */
+
+.love-text{
+display:none;
+margin-top:25px;
+padding:12px 22px;
+background:rgba(255,255,255,0.4);
+backdrop-filter:blur(8px);
+border-radius:20px;
+color:#ff4f9a;
+font-size:18px;
+box-shadow:0 0 20px rgba(255,255,255,0.3);
+animation:fadeIn 1.5s ease;
+}
+
+/* animasyonlar */
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@keyframes softFloat{
+0%{
+transform:translateY(0px);
+}
+50%{
+transform:translateY(-10px);
+}
+100%{
+transform:translateY(0px);
+}
+}
+
+@media(max-width:600px){
+
+h1{
+font-size:55px;
+}
+
+.lily{
+width:240px;
+}
+
+.photo-grid img{
+height:180px;
+}
+
+.photo-grid img:last-child{
+height:230px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- giriş -->
+
+<div class="start-screen" id="start">
+
+<h1>pinkosu</h1>
+
+<button onclick="openGallery()">
+En sevdiğim çiçekleri görmek istersen buraya tıkla 🌸
+</button>
+
+</div>
+
+<!-- galeri -->
+
+<div class="gallery" id="gallery">
+
+<!-- lilyum -->
+
+<img
+class="lily"
+src="https://images.unsplash.com/photo-1520763185298-1b434c919102?q=80&w=1200&auto=format&fit=crop"
+>
+
+<!-- buton -->
+
+<button id="realFlowerBtn" onclick="showRealFlower()">
+gerçek çiçeği görmek istiyorsan tıkla 🌸
+</button>
+
+<!-- fotoğraflar -->
+
+<div class="photo-grid" id="photos">
+
+<img src="pinko1.jpeg">
+
+<img src="pinko2.jpeg">
+
+<img src="pinko3.jpeg">
+
+</div>
+
+<!-- yazı -->
+
+<div class="love-text" id="gymText">
+sen en iyi gymkankisisin 💪🌸
+</div>
+
+</div>
+
+<script>
+
+function openGallery(){
+
+document.getElementById("start").style.display="none";
+
+document.getElementById("gallery").style.display="flex";
+
+}
+
+function showRealFlower(){
+
+document.getElementById("photos").style.display="grid";
+
+document.getElementById("gymText").style.display="block";
+
+document.getElementById("realFlowerBtn").style.display="none";
+
+}
+
+</script>
+
+</body>
+</html>
